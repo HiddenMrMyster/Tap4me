@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tap Miner</title>
+  <style>
+    body { 
+      display: flex; 
+      flex-direction: column; 
+      justify-content: center; 
+      align-items: center; 
+      height: 100vh; 
+      font-family: Arial; 
+      background: #1e1e1e; 
+      color: #fff; 
+    }
+    button {
+      font-size: 2em; 
+      padding: 20px 40px; 
+      margin: 20px; 
+      cursor: pointer;
+      border-radius: 12px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+    }
+    p { font-size: 1.5em; }
+  </style>
+</head>
+<body>
+
+  <h1>Tap Miner</h1>
+  <button id="tap">Tap to Mine</button>
+  <p>Points: <span id="points">0</span></p>
+
+  <script>
+    let points = localStorage.getItem('tapPoints') || 0;
+    document.getElementById('points').innerText = points;
+
+    const button = document.getElementById('tap');
+    button.addEventListener('click', () => {
+      points = Number(points) + 1;
+      document.getElementById('points').innerText = points;
+      localStorage.setItem('tapPoints', points);
+    });
+  </script>
+
+</body>
+</html>
